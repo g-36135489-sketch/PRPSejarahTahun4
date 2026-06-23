@@ -1,0 +1,963 @@
+<!DOCTYPE html>
+<html lang="ms">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sistem Ujian Krono-Bijak - SK Kuala Kepis</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts for professional look -->
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+  <style>
+    body {
+      font-family: 'Inter', sans-serif;
+    }
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+      .print-page {
+        padding: 0 !important;
+        margin: 0 !important;
+        box-shadow: none !important;
+        background-color: white !important;
+      }
+      .page-break {
+        page-break-after: always;
+      }
+    }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen pb-12 print:bg-white print:pb-0">
+
+  <!-- TOP NAVIGATION BAR (NO-PRINT) -->
+  <header class="no-print bg-gradient-to-r from-teal-700 to-emerald-800 text-white shadow-lg sticky top-0 z-50">
+    <div class="max-w-5xl mx-auto px-4 py-4 flex flex-col sm:flex-row justify-between items-center gap-4">
+      <div class="flex items-center gap-3">
+        <div class="p-2 bg-white/10 rounded-lg">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-8 w-8 text-yellow-300" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="font-extrabold text-lg tracking-wide uppercase">SK KUALA KEPIS</h1>
+          <p class="text-xs text-emerald-100 font-medium">Alat Pentaksiran Tindakan "Krono-Bijak" Sejarah Tahun 4</p>
+        </div>
+      </div>
+      
+      <!-- Controls -->
+      <div class="flex items-center gap-2 flex-wrap">
+        <button onclick="switchMode('pra')" id="btn-pra" class="px-3 py-1.5 rounded-md text-sm font-bold bg-yellow-400 text-slate-900 shadow hover:bg-yellow-300 transition-all">
+          PRAUJIAN
+        </button>
+        <button onclick="switchMode('pasca')" id="btn-pasca" class="px-3 py-1.5 rounded-md text-sm font-bold bg-slate-700 hover:bg-slate-600 text-white transition-all">
+          PASCAUJIAN
+        </button>
+        <button onclick="window.print()" class="px-4 py-1.5 bg-white text-emerald-800 rounded-md text-sm font-bold shadow hover:bg-slate-100 flex items-center gap-2 transition-all">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-4 w-4" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h10a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+          </svg>
+          Cetak Kertas
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- QUICK INSTRUMENT GUIDE PANEL (NO-PRINT) -->
+  <div class="no-print max-w-5xl mx-auto px-4 mt-6">
+    <div class="bg-gradient-to-r from-blue-50 to-indigo-50 border-l-4 border-blue-500 p-4 rounded-r-xl shadow-sm">
+      <h3 class="font-bold text-blue-950 text-sm flex items-center gap-2">
+        <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-blue-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+        </svg>
+        Panduan Guru Kajian Tindakan SK Kuala Kepis:
+      </h3>
+      <p class="text-xs text-blue-900 mt-1 leading-relaxed">
+        Gunakan <strong>Mod Interaktif</strong> di bawah jika mahu membimbing 3 murid sasaran menjawab secara langsung pada gajet, atau tekan butang <strong>Cetak Kertas</strong> untuk menghasilkan salinan fizikal hitam-putih untuk ujian kelas. Reka bentuk soalan dijajarkan dengan visual kad <span class="font-semibold">Krono-Bijak</span> (Zaman Air Batu Akhir - Hijau & Pembukaan Melaka - Kuning) seperti dalam dokumen rancangan tindakan anda.
+      </p>
+    </div>
+  </div>
+
+  <!-- MAIN ASSESSMENT CONTAINER -->
+  <main class="max-w-4xl mx-auto px-4 mt-6 print:mt-0 print:px-0">
+    <div class="bg-white rounded-2xl shadow-xl p-8 border border-slate-100 print:border-none print:shadow-none print:p-0 print-page">
+      
+      <!-- OFFICIAL SCHOOL HEADER -->
+      <div class="border-b-4 border-double border-slate-800 pb-6 mb-6">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-4">
+            <!-- Simplified Badge Representation for Printing compatibility -->
+            <div class="w-16 h-16 bg-slate-200 border-2 border-slate-700 flex flex-col justify-center items-center rounded-md font-bold text-[9px] text-center text-slate-800 leading-tight">
+              <span>LENCANA</span>
+              <span>SKKK</span>
+            </div>
+            <div>
+              <h2 class="font-extrabold text-xl text-slate-900 uppercase">SEKOLAH KEBANGSAAN KUALA KEPIS</h2>
+              <p class="text-xs text-slate-600 font-semibold uppercase">72000 Kuala Pilah, Negeri Sembilan Darul Khusus</p>
+              <div class="mt-1 flex items-center gap-4 text-xs font-bold text-slate-700">
+                <span class="bg-slate-100 px-2 py-0.5 rounded border border-slate-200">KOD SEKOLAH: NBA1021</span>
+                <span>PANITIA SEJARAH</span>
+              </div>
+            </div>
+          </div>
+          <!-- Exam Type Stamp -->
+          <div class="text-right">
+            <span id="label-test-badge" class="px-3 py-1 bg-red-600 text-white text-xs font-black tracking-wider rounded uppercase">
+              PRAUJIAN
+            </span>
+          </div>
+        </div>
+      </div>
+
+      <!-- CANDIDATE DETAILS FORM -->
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-4 bg-slate-50 p-4 rounded-xl border border-slate-200/60 mb-8 text-xs font-bold print:bg-white print:border-slate-400 print:rounded-none">
+        <div class="flex items-center gap-2">
+          <span class="text-slate-500 print:text-black">NAMA MURID:</span>
+          <input type="text" placeholder="..................................................................." class="bg-transparent border-none focus:outline-none flex-grow font-semibold text-slate-900 placeholder-slate-400 print:placeholder-transparent">
+        </div>
+        <div class="flex items-center gap-2">
+          <span class="text-slate-500 print:text-black">KELAS:</span>
+          <input type="text" value="4 BESTARI" class="bg-transparent border-none focus:outline-none flex-grow font-semibold text-slate-900">
+        </div>
+        <div class="flex items-center gap-2 justify-between">
+          <div class="flex items-center gap-1">
+            <span class="text-slate-500 print:text-black">TARIKH:</span>
+            <input type="text" placeholder="............................." class="bg-transparent border-none focus:outline-none w-24 font-semibold text-slate-900 placeholder-slate-400 print:placeholder-transparent">
+          </div>
+          <div class="border-l border-slate-300 pl-3 py-1 flex items-center gap-2 print:border-slate-400">
+            <span class="text-red-700 print:text-black">MARKAH:</span>
+            <span class="text-sm font-black text-slate-900 print:text-slate-400">/ 10</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION A: OBJECTIVE QUESTIONS -->
+      <section class="mb-10">
+        <div class="border-b-2 border-slate-800 pb-2 mb-6">
+          <h3 class="font-extrabold text-base text-slate-900 flex items-center justify-between">
+            <span>BAHAGIAN A: SOALAN ANEKA PILIHAN (6 MARKAH)</span>
+            <span class="text-xs text-slate-500 font-medium italic">Bulatkan jawapan yang betul</span>
+          </h3>
+        </div>
+
+        <div class="space-y-8">
+          <!-- Question 1 -->
+          <div class="question-container" data-q="1" data-correct="B">
+            <div class="flex gap-3">
+              <span class="font-bold text-slate-800">1.</span>
+              <div>
+                <p class="font-semibold text-slate-900 leading-relaxed">
+                  Berdasarkan garis masa sejarah, Zaman Air Batu Akhir dianggarkan berlaku sekitar...
+                </p>
+                <!-- Color hint indicator for teachers/interventions -->
+                <div class="no-print mt-1.5 inline-flex items-center gap-1.5 text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Pembayang Kad "Krono-Bijak" Hijau (Era Awal)
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4">
+                  <button onclick="selectOption(1, 'A')" id="opt-1-A" class="opt-btn text-left p-3 border border-slate-200 rounded-lg hover:bg-slate-50 transition text-sm flex gap-2">
+                    <span class="font-bold text-slate-400">A.</span> $5,000$ hingga $10,000$ tahun dahulu
+                  </button>
+                  <button onclick="selectOption(1, 'B')" id="opt-1-B" class="opt-btn text-left p-3 border border-slate-200 rounded-lg hover:bg-slate-50 transition text-sm flex gap-2">
+                    <span class="font-bold text-slate-400">B.</span> $10,000$ hingga $18,000$ tahun dahulu
+                  </button>
+                  <button onclick="selectOption(1, 'C')" id="opt-1-C" class="opt-btn text-left p-3 border border-slate-200 rounded-lg hover:bg-slate-50 transition text-sm flex gap-2">
+                    <span class="font-bold text-slate-400">C.</span> $20,000$ hingga $30,000$ tahun dahulu
+                  </button>
+                  <button onclick="selectOption(1, 'D')" id="opt-1-D" class="opt-btn text-left p-3 border border-slate-200 rounded-lg hover:bg-slate-50 transition text-sm flex gap-2">
+                    <span class="font-bold text-slate-400">D.</span> $2,000$ hingga $5,000$ tahun dahulu
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Question 2 -->
+          <div class="question-container" data-q="2" data-correct="A">
+            <div class="flex gap-3">
+              <span class="font-bold text-slate-800">2.</span>
+              <div>
+                <p class="font-semibold text-slate-900 leading-relaxed">
+                  Apakah salah satu fakta kunci yang menunjukkan ciri-ciri hidupan pada Zaman Air Batu Akhir?
+                </p>
+                <div class="no-print mt-1.5 inline-flex items-center gap-1.5 text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Pembayang Kad "Krono-Bijak" Hijau (Era Awal)
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4">
+                  <button onclick="selectOption(2, 'A')" id="opt-2-A" class="opt-btn text-left p-3 border border-slate-200 rounded-lg hover:bg-slate-50 transition text-sm flex gap-2">
+                    <span class="font-bold text-slate-400">A.</span> Kewujudan hidupan bersaiz besar (seperti Mamot)
+                  </button>
+                  <button onclick="selectOption(2, 'B')" id="opt-2-B" class="opt-btn text-left p-3 border border-slate-200 rounded-lg hover:bg-slate-50 transition text-sm flex gap-2">
+                    <span class="font-bold text-slate-400">B.</span> Manusia mula membina bangunan batu tinggi
+                  </button>
+                  <button onclick="selectOption(2, 'C')" id="opt-2-C" class="opt-btn text-left p-3 border border-slate-200 rounded-lg hover:bg-slate-50 transition text-sm flex gap-2">
+                    <span class="font-bold text-slate-400">C.</span> Seluruh permukaan bumi menjadi gurun pasir yang panas
+                  </button>
+                  <button onclick="selectOption(2, 'D')" id="opt-2-D" class="opt-btn text-left p-3 border border-slate-200 rounded-lg hover:bg-slate-50 transition text-sm flex gap-2">
+                    <span class="font-bold text-slate-400">D.</span> Kepupusan semua tumbuhan di dasar laut
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Question 3 -->
+          <div class="question-container" data-q="3" data-correct="C">
+            <div class="flex gap-3">
+              <span class="font-bold text-slate-800">3.</span>
+              <div>
+                <p class="font-semibold text-slate-900 leading-relaxed">
+                  Dalam urutan kronologi Zaman Air Batu Akhir, apakah peristiwa yang berlaku sebaik sahaja suhu bumi mula meningkat?
+                </p>
+                <div class="no-print mt-1.5 inline-flex items-center gap-1.5 text-[10px] font-bold text-emerald-700 bg-emerald-50 px-2 py-0.5 rounded-full border border-emerald-200">
+                  <span class="w-2 h-2 rounded-full bg-emerald-500"></span> Pembayang Kad "Krono-Bijak" Hijau (Era Awal)
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4">
+                  <button onclick="selectOption(3, 'A')" id="opt-3-A" class="opt-btn text-left p-3 border border-slate-200 rounded-lg hover:bg-slate-50 transition text-sm flex gap-2">
+                    <span class="font-bold text-slate-400">A.</span> Air laut bertukar membeku semula
+                  </button>
+                  <button onclick="selectOption(3, 'B')" id="opt-3-B" class="opt-btn text-left p-3 border border-slate-200 rounded-lg hover:bg-slate-50 transition text-sm flex gap-2">
+                    <span class="font-bold text-slate-400">B.</span> Mamot membiak dengan lebih cepat
+                  </button>
+                  <button onclick="selectOption(3, 'C')" id="opt-3-C" class="opt-btn text-left p-3 border border-slate-200 rounded-lg hover:bg-slate-50 transition text-sm flex gap-2">
+                    <span class="font-bold text-slate-400">C.</span> Ais mula mencair akibat peningkatan suhu
+                  </button>
+                  <button onclick="selectOption(3, 'D')" id="opt-3-D" class="opt-btn text-left p-3 border border-slate-200 rounded-lg hover:bg-slate-50 transition text-sm flex gap-2">
+                    <span class="font-bold text-slate-400">D.</span> Pembentukan gunung berapi baru di Kepulauan Melayu
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Question 4 -->
+          <div class="question-container" data-q="4" data-correct="D">
+            <div class="flex gap-3">
+              <span class="font-bold text-slate-800">4.</span>
+              <div>
+                <p class="font-semibold text-slate-900 leading-relaxed">
+                  Siapakah tokoh utama yang bertanggungjawab membuka petempatan Melaka pada tahun $1400$?
+                </p>
+                <div class="no-print mt-1.5 inline-flex items-center gap-1.5 text-[10px] font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200">
+                  <span class="w-2 h-2 rounded-full bg-amber-500"></span> Pembayang Kad "Krono-Bijak" Kuning (Era Pertengahan)
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4">
+                  <button onclick="selectOption(4, 'A')" id="opt-4-A" class="opt-btn text-left p-3 border border-slate-200 rounded-lg hover:bg-slate-50 transition text-sm flex gap-2">
+                    <span class="font-bold text-slate-400">A.</span> Tun Perak
+                  </button>
+                  <button onclick="selectOption(4, 'B')" id="opt-4-B" class="opt-btn text-left p-3 border border-slate-200 rounded-lg hover:bg-slate-50 transition text-sm flex gap-2">
+                    <span class="font-bold text-slate-400">B.</span> Sultan Mudzaffar Shah
+                  </button>
+                  <button onclick="selectOption(4, 'C')" id="opt-4-C" class="opt-btn text-left p-3 border border-slate-200 rounded-lg hover:bg-slate-50 transition text-sm flex gap-2">
+                    <span class="font-bold text-slate-400">C.</span> Hang Tuah
+                  </button>
+                  <button onclick="selectOption(4, 'D')" id="opt-4-D" class="opt-btn text-left p-3 border border-slate-200 rounded-lg hover:bg-slate-50 transition text-sm flex gap-2">
+                    <span class="font-bold text-slate-400">D.</span> Parameswara
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Question 5 -->
+          <div class="question-container" data-q="5" data-correct="A">
+            <div class="flex gap-3">
+              <span class="font-bold text-slate-800">5.</span>
+              <div>
+                <p class="font-semibold text-slate-900 leading-relaxed">
+                  Menurut rakaman sejarah, mengapakah Parameswara memilih nama 'Melaka' untuk kerajaannya?
+                </p>
+                <div class="no-print mt-1.5 inline-flex items-center gap-1.5 text-[10px] font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200">
+                  <span class="w-2 h-2 rounded-full bg-amber-500"></span> Pembayang Kad "Krono-Bijak" Kuning (Era Pertengahan)
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4">
+                  <button onclick="selectOption(5, 'A')" id="opt-5-A" class="opt-btn text-left p-3 border border-slate-200 rounded-lg hover:bg-slate-50 transition text-sm flex gap-2">
+                    <span class="font-bold text-slate-400">A.</span> Beliau sedang berehat di bawah pokok Melaka ketika peristiwa luar biasa berlaku
+                  </button>
+                  <button onclick="selectOption(5, 'B')" id="opt-5-B" class="opt-btn text-left p-3 border border-slate-200 rounded-lg hover:bg-slate-50 transition text-sm flex gap-2">
+                    <span class="font-bold text-slate-400">B.</span> Nama itu diberi oleh pedagang dari Arab yang singgah berniaga
+                  </button>
+                  <button onclick="selectOption(5, 'C')" id="opt-5-C" class="opt-btn text-left p-3 border border-slate-200 rounded-lg hover:bg-slate-50 transition text-sm flex gap-2">
+                    <span class="font-bold text-slate-400">C.</span> Melaka bermaksud kawasan pelabuhan yang luas dalam bahasa Sanskrit
+                  </button>
+                  <button onclick="selectOption(5, 'D')" id="opt-5-D" class="opt-btn text-left p-3 border border-slate-200 rounded-lg hover:bg-slate-50 transition text-sm flex gap-2">
+                    <span class="font-bold text-slate-400">D.</span> Beliau mendapat mimpi daripada orang tua di sebuah perkampungan
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Question 6 -->
+          <div class="question-container" data-q="6" data-correct="B">
+            <div class="flex gap-3">
+              <span class="font-bold text-slate-800">6.</span>
+              <div>
+                <p class="font-semibold text-slate-900 leading-relaxed">
+                  Apakah peristiwa luar biasa yang meyakinkan Parameswara bahawa kawasan Melaka sangat sesuai untuk dijadikan pusat pemerintahan kerajaan baru?
+                </p>
+                <div class="no-print mt-1.5 inline-flex items-center gap-1.5 text-[10px] font-bold text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full border border-amber-200">
+                  <span class="w-2 h-2 rounded-full bg-amber-500"></span> Pembayang Kad "Krono-Bijak" Kuning (Era Pertengahan)
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-3 mt-4">
+                  <button onclick="selectOption(6, 'A')" id="opt-6-A" class="opt-btn text-left p-3 border border-slate-200 rounded-lg hover:bg-slate-50 transition text-sm flex gap-2">
+                    <span class="font-bold text-slate-400">A.</span> Ribut taufan tiba-tiba berhenti dan laut bertukar tenang
+                  </button>
+                  <button onclick="selectOption(6, 'B')" id="opt-6-B" class="opt-btn text-left p-3 border border-slate-200 rounded-lg hover:bg-slate-50 transition text-sm flex gap-2">
+                    <span class="font-bold text-slate-400">B.</span> Seekor kancil yang kecil menendang anjing pemburu sehingga jatuh ke dalam sungai
+                  </button>
+                  <button onclick="selectOption(6, 'C')" id="opt-6-C" class="opt-btn text-left p-3 border border-slate-200 rounded-lg hover:bg-slate-50 transition text-sm flex gap-2">
+                    <span class="font-bold text-slate-400">C.</span> Sekumpulan burung emas berterbangan di udara
+                  </button>
+                  <button onclick="selectOption(6, 'D')" id="opt-6-D" class="opt-btn text-left p-3 border border-slate-200 rounded-lg hover:bg-slate-50 transition text-sm flex gap-2">
+                    <span class="font-bold text-slate-400">D.</span> Penemuan harta karun purba di dalam gua
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div class="page-break"></div>
+
+      <!-- SECTION B: KRONOLOGI / ISIAN -->
+      <section class="mt-8">
+        <div class="border-b-2 border-slate-800 pb-2 mb-6">
+          <h3 class="font-extrabold text-base text-slate-900 flex items-center justify-between">
+            <span>BAHAGIAN B: SUSUNAN KRONOLOGI PERISTIWA (4 MARKAH)</span>
+            <span class="text-xs text-slate-500 font-medium italic">Tuliskan angka (1, 2, 3 atau 4) bagi mengikut urutan yang betul</span>
+          </h3>
+        </div>
+
+        <!-- Question 7 -->
+        <div class="mb-10">
+          <div class="flex gap-3">
+            <span class="font-bold text-slate-800">7.</span>
+            <div class="w-full">
+              <p class="font-semibold text-slate-900 leading-relaxed mb-4">
+                Susun kronologi <span class="text-emerald-700 font-bold">Kesan Pencairan Zaman Air Batu Akhir</span> di Kepulauan Melayu mengikut turutan yang tepat.
+              </p>
+              
+              <!-- Printable input boxes / Interactive input -->
+              <div class="space-y-4 max-w-xl">
+                <div class="flex items-center gap-4 bg-slate-50 p-3 rounded-lg border border-slate-200 print:bg-white print:border-slate-400">
+                  <input type="number" min="1" max="4" id="cron-a" oninput="validateCron()" class="w-12 h-10 text-center font-bold text-lg border-2 border-slate-300 rounded focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 print:border-slate-400" placeholder="">
+                  <p class="text-sm font-semibold text-slate-800">Suhu bumi mengalami peningkatan mendadak.</p>
+                </div>
+                <div class="flex items-center gap-4 bg-slate-50 p-3 rounded-lg border border-slate-200 print:bg-white print:border-slate-400">
+                  <input type="number" min="1" max="4" id="cron-b" oninput="validateCron()" class="w-12 h-10 text-center font-bold text-lg border-2 border-slate-300 rounded focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 print:border-slate-400" placeholder="">
+                  <p class="text-sm font-semibold text-slate-800">Ais mula mengalami proses pencairan fizikal.</p>
+                </div>
+                <div class="flex items-center gap-4 bg-slate-50 p-3 rounded-lg border border-slate-200 print:bg-white print:border-slate-400">
+                  <input type="number" min="1" max="4" id="cron-c" oninput="validateCron()" class="w-12 h-10 text-center font-bold text-lg border-2 border-slate-300 rounded focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 print:border-slate-400" placeholder="">
+                  <p class="text-sm font-semibold text-slate-800">Paras air laut meningkat tinggi.</p>
+                </div>
+                <div class="flex items-center gap-4 bg-slate-50 p-3 rounded-lg border border-slate-200 print:bg-white print:border-slate-400">
+                  <input type="number" min="1" max="4" id="cron-d" oninput="validateCron()" class="w-12 h-10 text-center font-bold text-lg border-2 border-slate-300 rounded focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 print:border-slate-400" placeholder="">
+                  <p class="text-sm font-semibold text-slate-800">Terbentuknya daratan baru yang dikenali sebagai Kepulauan Melayu.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Question 8 -->
+        <div class="mb-6">
+          <div class="flex gap-3">
+            <span class="font-bold text-slate-800">8.</span>
+            <div class="w-full">
+              <p class="font-semibold text-slate-900 leading-relaxed mb-4">
+                Susun kronologi <span class="text-amber-700 font-bold">Langkah Pembukaan Kerajaan Melaka oleh Parameswara</span> dari awal hingga akhir.
+              </p>
+              
+              <div class="space-y-4 max-w-xl">
+                <div class="flex items-center gap-4 bg-slate-50 p-3 rounded-lg border border-slate-200 print:bg-white print:border-slate-400">
+                  <input type="number" min="1" max="4" id="cron-e" oninput="validateCron()" class="w-12 h-10 text-center font-bold text-lg border-2 border-slate-300 rounded focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 print:border-slate-400" placeholder="">
+                  <p class="text-sm font-semibold text-slate-800">Parameswara melarikan diri dari kawasan serangan musuh di Majapahit / Palembang.</p>
+                </div>
+                <div class="flex items-center gap-4 bg-slate-50 p-3 rounded-lg border border-slate-200 print:bg-white print:border-slate-400">
+                  <input type="number" min="1" max="4" id="cron-f" oninput="validateCron()" class="w-12 h-10 text-center font-bold text-lg border-2 border-slate-300 rounded focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 print:border-slate-400" placeholder="">
+                  <p class="text-sm font-semibold text-slate-800">Beliau dan pengikutnya tiba di muara Sungai Melaka.</p>
+                </div>
+                <div class="flex items-center gap-4 bg-slate-50 p-3 rounded-lg border border-slate-200 print:bg-white print:border-slate-400">
+                  <input type="number" min="1" max="4" id="cron-g" oninput="validateCron()" class="w-12 h-10 text-center font-bold text-lg border-2 border-slate-300 rounded focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 print:border-slate-400" placeholder="">
+                  <p class="text-sm font-semibold text-slate-800">Berehat di bawah pohon rimbun dan menyaksikan peristiwa kancil menendang anjing.</p>
+                </div>
+                <div class="flex items-center gap-4 bg-slate-50 p-3 rounded-lg border border-slate-200 print:bg-white print:border-slate-400">
+                  <input type="number" min="1" max="4" id="cron-h" oninput="validateCron()" class="w-12 h-10 text-center font-bold text-lg border-2 border-slate-300 rounded focus:border-indigo-500 focus:ring-1 focus:ring-indigo-500 print:border-slate-400" placeholder="">
+                  <p class="text-sm font-semibold text-slate-800">Mengisytiharkan penubuhan petempatan baru dengan nama 'Melaka'.</p>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- RESULTS DRAWER (FOR ONLINE INTERACTIVE MODE) -->
+      <div id="results-panel" class="no-print mt-10 p-6 bg-slate-900 text-white rounded-xl shadow-lg hidden">
+        <h4 class="font-extrabold text-lg text-yellow-400 mb-2">KEPUTUSAN PENILAIAN SEGERA:</h4>
+        <p class="text-sm text-slate-300">Keputusan analisis penguasaan murid berdasarkan jawapan yang telah dimasukkan di atas:</p>
+        <div class="mt-4 flex items-center gap-6">
+          <div class="bg-white/10 px-6 py-4 rounded-lg text-center">
+            <span class="text-xs text-slate-400 block font-bold uppercase">Skor Keseluruhan</span>
+            <span id="score-text" class="text-3xl font-black text-white">0 / 10</span>
+          </div>
+          <div>
+            <span class="text-xs text-slate-400 block font-bold uppercase">Status Penguasaan Fakta & Kronologi</span>
+            <span id="pencapaian-badge" class="mt-1 inline-block px-3 py-1 bg-red-500 text-white font-extrabold rounded text-xs uppercase">Belum Menguasai</span>
+            <p id="feedback-text" class="text-xs text-slate-300 mt-2 italic"></p>
+          </div>
+        </div>
+      </div>
+
+      <!-- MEJA PEMBANTU AI CIKGU (NO-PRINT) -->
+      <div id="ai-assistant-panel" class="no-print mt-8 p-6 bg-gradient-to-br from-indigo-900 via-slate-900 to-teal-950 text-white rounded-2xl shadow-xl border border-indigo-500/30">
+        <div class="flex items-center justify-between border-b border-white/10 pb-4 mb-4">
+          <div class="flex items-center gap-3">
+            <div class="p-2 bg-indigo-500/20 rounded-lg border border-indigo-400/30 animate-pulse">
+              <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6 text-cyan-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
+              </svg>
+            </div>
+            <div>
+              <h4 class="font-black text-base text-yellow-300 tracking-wide uppercase">Meja Pembantu AI "Krono-Bijak"</h4>
+              <p class="text-xs text-indigo-200">Sokongan Kepintaran Buatan (Gemini API) untuk Kajian Tindakan SKKK</p>
+            </div>
+          </div>
+          <span class="text-[10px] bg-indigo-500/30 text-indigo-300 px-2 py-1 rounded-full border border-indigo-400/20 font-bold">Model: gemini-3-flash-preview</span>
+        </div>
+
+        <!-- AI Tabs -->
+        <div class="flex border-b border-white/10 mb-6 text-xs font-bold gap-2">
+          <button onclick="switchAiTab('diagnosis')" id="tab-btn-diagnosis" class="px-4 py-2 text-yellow-300 border-b-2 border-yellow-300">
+            1. Diagnosis & Pelan Murid
+          </button>
+          <button onclick="switchAiTab('tutor')" id="tab-btn-tutor" class="px-4 py-2 text-slate-400 hover:text-white">
+            2. Tanya Cikgu AI
+          </button>
+          <button onclick="switchAiTab('quiz')" id="tab-btn-quiz" class="px-4 py-2 text-slate-400 hover:text-white">
+            3. Penjana Soalan AI
+          </button>
+        </div>
+
+        <!-- AI Tab Contents -->
+        <!-- Tab 1: Diagnosis & Pelan Murid -->
+        <div id="ai-content-diagnosis" class="space-y-4">
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Hasilkan analisis kekuatan/kelemahan serta pelan tindakan intervensi harian bagi murid sasaran mengikut pencapaian ujian semasa mereka secara automatik.
+          </p>
+          <div class="flex flex-wrap items-center gap-3 bg-white/5 p-3 rounded-lg border border-white/5">
+            <label class="text-xs font-bold text-slate-400">Pilih Murid Sasaran:</label>
+            <select id="target-student-select" class="bg-slate-800 text-xs font-bold px-3 py-1.5 rounded border border-white/15 text-white focus:outline-none">
+              <option value="Murid A (Lelaki - Lemah daya ingatan tokoh)">Murid A</option>
+              <option value="Murid B (Perempuan - Keliru urutan selepas mencair)">Murid B</option>
+              <option value="Murid C (Lelaki - Lemah rentetan sejarah panjang)">Murid C</option>
+            </select>
+            <button onclick="generateAiDiagnosis()" class="bg-gradient-to-r from-teal-500 to-indigo-600 hover:from-teal-400 hover:to-indigo-500 text-white text-xs font-bold px-4 py-1.5 rounded shadow-md transition-all flex items-center gap-2 ml-auto">
+              <span>Jana Laporan & Cadangan AI</span>
+            </button>
+          </div>
+          <!-- Diagnosis Result Output -->
+          <div id="diagnosis-loading" class="hidden text-center py-6">
+            <div class="animate-spin inline-block w-8 h-8 border-[3px] border-current border-t-transparent text-cyan-400 rounded-full" role="status" aria-label="loading"></div>
+            <p class="text-xs text-slate-400 mt-2 font-medium">Gemini sedang menyusun ulasan kajian tindakan...</p>
+          </div>
+          <div id="diagnosis-output" class="hidden bg-slate-950/60 p-4 rounded-xl border border-white/10 text-xs leading-relaxed max-h-[350px] overflow-y-auto whitespace-pre-wrap"></div>
+        </div>
+
+        <!-- Tab 2: Sembang Cikgu AI -->
+        <div id="ai-content-tutor" class="space-y-4 hidden">
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Bincangkan isu bimbingan, strategi PdP, atau tanyakan petua menangani murid yang pasif secara langsung dengan Tutor AI yang dilatih khusus mengikut kaedah Krono-Bijak.
+          </p>
+          <!-- Chat Messages Container -->
+          <div id="chat-box" class="bg-slate-950/70 rounded-xl p-4 h-[180px] overflow-y-auto border border-white/10 text-xs space-y-3">
+            <div class="text-indigo-300 font-bold">Cikgu AI: <span class="font-normal text-slate-300">Selamat sejahtera! Saya bersedia membantu anda merancang pedagogi Sejarah yang kreatif untuk SK Kuala Kepis. Ada apa-apa soalan mengenai 3 murid sasaran anda?</span></div>
+          </div>
+          <div class="flex gap-2">
+            <input type="text" id="chat-input" onkeypress="handleChatKey(event)" placeholder="Contoh: Bagaimana saya boleh memaksimumkan kad magnetik hijau untuk Murid B?" class="flex-grow bg-slate-800 border border-white/15 rounded-lg px-3 py-2 text-xs focus:outline-none focus:border-cyan-400 text-white">
+            <button onclick="sendChatMessage()" class="bg-cyan-600 hover:bg-cyan-500 text-slate-950 font-bold text-xs px-4 rounded-lg transition-all flex items-center gap-1">
+              Hantar
+            </button>
+          </div>
+        </div>
+
+        <!-- Tab 3: Penjana Soalan AI -->
+        <div id="ai-content-quiz" class="space-y-4 hidden">
+          <p class="text-xs text-slate-300 leading-relaxed">
+            Kehabisan soalan untuk membina lembaran kerja baharu? Minta Gemini menjana soalan objektif atau susunan kronologi rawak mengikut tajuk kegemaran anda!
+          </p>
+          <div class="flex flex-wrap items-center gap-3 bg-white/5 p-3 rounded-lg border border-white/5">
+            <label class="text-xs font-bold text-slate-400">Pilih Topik Penjanaan:</label>
+            <select id="quiz-topic-select" class="bg-slate-800 text-xs font-bold px-3 py-1.5 rounded border border-white/15 text-white focus:outline-none">
+              <option value="Zaman Air Batu Akhir (Garis Masa & Kesan Pencairan)">Zaman Air Batu Akhir (Kad Hijau)</option>
+              <option value="Pengasasan Kerajaan Melaka (Tokoh & Asal Usul Nama)">Pengasasan Melaka (Kad Kuning)</option>
+              <option value="Kepentingan Memahami Kronologi Masa Sejarah">Kepentingan Memahami Kronologi</option>
+            </select>
+            <button onclick="generateAiQuestion()" class="bg-teal-600 hover:bg-teal-500 text-slate-950 text-xs font-bold px-4 py-1.5 rounded shadow transition-all ml-auto">
+              Jana Soalan Baru
+            </button>
+          </div>
+          <!-- Question Result Output -->
+          <div id="quiz-loading" class="hidden text-center py-6">
+            <div class="animate-spin inline-block w-8 h-8 border-[3px] border-current border-t-transparent text-teal-400 rounded-full" role="status" aria-label="loading"></div>
+            <p class="text-xs text-slate-400 mt-2 font-medium">Gemini sedang merangka soalan aneka pilihan baru...</p>
+          </div>
+          <div id="quiz-output" class="hidden bg-slate-950/60 p-4 rounded-xl border border-white/10 text-xs leading-relaxed max-h-[300px] overflow-y-auto whitespace-pre-wrap"></div>
+        </div>
+      </div>
+
+      <!-- NO-PRINT ACTIONS FOR TEACHERS -->
+      <div class="no-print mt-8 pt-6 border-t border-slate-200 flex flex-col sm:flex-row justify-between items-center gap-4">
+        <button onclick="checkAnswers()" class="w-full sm:w-auto px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white font-bold rounded-xl shadow-md transition flex items-center justify-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
+          </svg>
+          Semak Jawapan (Mod Digital)
+        </button>
+        <div class="flex items-center gap-3">
+          <button onclick="resetTest()" class="px-4 py-2 text-sm font-bold text-slate-600 hover:text-slate-900 border border-slate-300 hover:border-slate-400 rounded-lg transition">
+            Padam Jawapan (Reset)
+          </button>
+          <button onclick="toggleAnswerKey()" id="btn-skema" class="px-4 py-2 text-sm font-bold text-teal-700 hover:text-teal-900 bg-teal-50 hover:bg-teal-100 border border-teal-200 rounded-lg transition">
+            Papar Skema Jawapan
+          </button>
+        </div>
+      </div>
+
+      <!-- SKEMA JAWAPAN SECTION (SHOWN ONLY WHEN TOGGLED OR ON ANSWER PRINT) -->
+      <div id="skema-jawapan" class="mt-8 p-6 bg-emerald-50 border border-emerald-200 rounded-xl hidden print:hidden">
+        <h3 class="font-extrabold text-base text-emerald-900 mb-4 flex items-center gap-2">
+          <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5 text-emerald-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-3 7h3m-3 4h3m-6-4h.01M9 16h.01" />
+          </svg>
+          SKEMA JAWAPAN / RUJUKAN KAD "KRONO-BIJAK"
+        </h3>
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 text-sm">
+          <div>
+            <h4 class="font-bold text-emerald-900 mb-2">Bahagian A (Fakta & Konsep)</h4>
+            <ul class="space-y-1 text-slate-700">
+              <li><strong>Soalan 1:</strong> B ($10,000$ hingga $18,000$ tahun dahulu)</li>
+              <li><strong>Soalan 2:</strong> A (Kewujudan hidupan bersaiz besar)</li>
+              <li><strong>Soalan 3:</strong> C (Ais mula mencair)</li>
+              <li><strong>Soalan 4:</strong> D (Parameswara)</li>
+              <li><strong>Soalan 5:</strong> A (Berehat di bawah pokok Melaka)</li>
+              <li><strong>Soalan 6:</strong> B (Kancil menendang anjing)</li>
+            </ul>
+          </div>
+          <div>
+            <h4 class="font-bold text-emerald-900 mb-2">Bahagian B (Kronologi Masa)</h4>
+            <ul class="space-y-3 text-slate-700">
+              <li>
+                <strong>Soalan 7 (Zaman Air Batu Akhir):</strong>
+                <p class="text-xs text-slate-600 mt-1">
+                  Urutan tepat: <strong class="text-emerald-800">1, 2, 3, 4</strong> (Suhu naik &rarr; Ais mencair &rarr; Paras air laut naik &rarr; Kepulauan Melayu terbentuk).
+                </p>
+              </li>
+              <li>
+                <strong>Soalan 8 (Pengasasan Melaka):</strong>
+                <p class="text-xs text-slate-600 mt-1">
+                  Urutan tepat: <strong class="text-emerald-800">1, 2, 3, 4</strong> (Melarikan diri &rarr; Tiba di muara sungai &rarr; Berehat/peristiwa kancil &rarr; Buka kerajaan Melaka).
+                </p>
+              </li>
+            </ul>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </main>
+
+  <footer class="no-print mt-12 text-center text-xs text-slate-400">
+    <p>Dibina khas untuk kegunaan Panitia Sejarah SK Kuala Kepis, Negeri Sembilan.</p>
+    <p class="mt-1">&copy; 2026. Hak Cipta Terpelihara.</p>
+  </footer>
+
+  <!-- SCRIPT FOR INTERACTIVE AND PRINT LOGIC -->
+  <script>
+    let userSelections = {};
+    let testType = "pra";
+
+    // API CALL INTEGRATION WITH EXPONENTIAL BACKOFF FOR GEMINI-3-FLASH-PREVIEW
+    async function callGeminiAPI(userQuery, systemPrompt) {
+      const apiKey = ""; // Canvas will automatically inject the key here in runtime
+      const apiUrl = `https://generativelanguage.googleapis.com/v1beta/models/gemini-3-flash-preview:generateContent?key=${apiKey}`;
+      
+      const payload = {
+        contents: [{ parts: [{ text: userQuery }] }],
+        systemInstruction: {
+          parts: [{ text: systemPrompt }]
+        }
+      };
+
+      let delay = 1000;
+      for (let i = 0; i < 4; i++) {
+        try {
+          const response = await fetch(apiUrl, {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify(payload)
+          });
+          
+          if (!response.ok) {
+            throw new Error(`HTTP Error Status: ${response.status}`);
+          }
+          
+          const data = await response.json();
+          const responseText = data.candidates?.[0]?.content?.parts?.[0]?.text;
+          if (responseText) {
+            return responseText;
+          } else {
+            throw new Error("Struktur respons tidak lengkap.");
+          }
+        } catch (error) {
+          if (i === 3) {
+            throw new Error("Gagal menyambung ke pelayan AI selepas beberapa percubaan. Sila semak semula sambungan anda.");
+          }
+          // Exponential Backoff
+          await new Promise(resolve => setTimeout(resolve, delay));
+          delay *= 2;
+        }
+      }
+    }
+
+    // AI Panel Tabs switcher
+    function switchAiTab(tabName) {
+      const tabs = ['diagnosis', 'tutor', 'quiz'];
+      tabs.forEach(t => {
+        const content = document.getElementById(`ai-content-${t}`);
+        const btn = document.getElementById(`tab-btn-${t}`);
+        if (t === tabName) {
+          content.classList.remove('hidden');
+          btn.className = "px-4 py-2 text-yellow-300 border-b-2 border-yellow-300 font-bold transition-all";
+        } else {
+          content.classList.add('hidden');
+          btn.className = "px-4 py-2 text-slate-400 hover:text-white font-bold transition-all";
+        }
+      });
+    }
+
+    // Feature 1: Diagnose Student Performance & Action Plan
+    async function generateAiDiagnosis() {
+      const student = document.getElementById('target-student-select').value;
+      const diagOutput = document.getElementById('diagnosis-output');
+      const diagLoading = document.getElementById('diagnosis-loading');
+
+      // Get current quiz statistics dynamically
+      let currentScore = 0;
+      const qContainers = document.querySelectorAll('.question-container');
+      let mistakes = [];
+      
+      qContainers.forEach(container => {
+        const qNo = parseInt(container.getAttribute('data-q'));
+        const correctAns = container.getAttribute('data-correct');
+        const userAns = userSelections[qNo];
+        if (userAns === correctAns) {
+          currentScore += 1;
+        } else {
+          mistakes.push(`Soalan A${qNo} (Jawapan Betul: ${correctAns}, Jawapan Murid: ${userAns || 'Tiada'})`);
+        }
+      });
+
+      // Include Chronology Results
+      const valA = document.getElementById('cron-a').value.trim();
+      const valB = document.getElementById('cron-b').value.trim();
+      const valC = document.getElementById('cron-c').value.trim();
+      const valD = document.getElementById('cron-d').value.trim();
+      const q7Correct = (valA === '1' && valB === '2' && valC === '3' && valD === '4');
+      if (q7Correct) currentScore += 2;
+      else mistakes.push("Bahagian B Soalan 7 (Kronologi Kesan Pencairan Ais) - Salah");
+
+      const valE = document.getElementById('cron-e').value.trim();
+      const valF = document.getElementById('cron-f').value.trim();
+      const valG = document.getElementById('cron-g').value.trim();
+      const valH = document.getElementById('cron-h').value.trim();
+      const q8Correct = (valE === '1' && valF === '2' && valG === '3' && valH === '4');
+      if (q8Correct) currentScore += 2;
+      else mistakes.push("Bahagian B Soalan 8 (Langkah Pengasasan Melaka) - Salah");
+
+      diagOutput.classList.add('hidden');
+      diagLoading.classList.remove('hidden');
+
+      const systemPrompt = `Anda adalah pakar Penyelidik Kajian Tindakan dan pendidikan Sejarah KPM. Tugas anda adalah memberikan ulasan klinikal diagnosis dan strategi intervensi untuk guru Sejarah SK Kuala Kepis berdasarkan pencapaian murid dalam ujian bertulis bertemakan "Krono-Bijak" (Zaman Air Batu Akhir & Pembukaan Melaka). format jawapan harus ringkas, tersusun (bullet points), serta membina ulasan laporan yang bersedia disalin ke dalam borang kajian tindakan rasmi.`;
+      
+      const query = `
+      Sila buat ulasan kajian tindakan untuk: ${student}.
+      Skor Ujian Semasa: ${currentScore} / 10 markah.
+      Senarai Kesilapan / Kekeliruan Dikesan: ${mistakes.length > 0 ? mistakes.join(', ') : 'Tiada, cemerlang!'}
+      
+      Sila berikan maklum balas mengikut format:
+      1. ANALISIS KELEMAHAN UTAMA: (Terangkan mengapa murid ini lemah mengingat fakta tersebut berdasarkan visual 'Krono-Bijak')
+      2. CADANGAN INTERVENSI KHUSUS: (Berikan 3 langkah praktikal menggunakan magnetik papan kronologi fizikal/warna mengikut tahap murid)
+      3. REKOD LAPORAN GURU (Ulasan sedia ada untuk disalin ke laporan rasmi)
+      `;
+
+      try {
+        const responseText = await callGeminiAPI(query, systemPrompt);
+        diagLoading.classList.add('hidden');
+        diagOutput.innerText = responseText;
+        diagOutput.classList.remove('hidden');
+      } catch (err) {
+        diagLoading.classList.add('hidden');
+        diagOutput.innerText = "Sistem ralat: " + err.message + "\nSila pastikan anda mempunyai sambungan internet atau cubalah sebentar lagi.";
+        diagOutput.classList.remove('hidden');
+      }
+    }
+
+    // Feature 2: Interactive AI Sembang Cikgu
+    async function sendChatMessage() {
+      const chatInput = document.getElementById('chat-input');
+      const chatBox = document.getElementById('chat-box');
+      const message = chatInput.value.trim();
+      
+      if (!message) return;
+
+      // Add user message to chat container
+      const userDiv = document.createElement('div');
+      userDiv.className = 'text-cyan-300 font-bold';
+      userDiv.innerHTML = `Cikgu SKKK: <span class="font-normal text-slate-100">${escapeHtml(message)}</span>`;
+      chatBox.appendChild(userDiv);
+      chatBox.scrollTop = chatBox.scrollHeight;
+      chatInput.value = '';
+
+      // Add thinking bubble
+      const thinkingDiv = document.createElement('div');
+      thinkingDiv.className = 'text-slate-400 italic font-medium animate-pulse';
+      thinkingDiv.id = 'thinking-indicator';
+      thinkingDiv.innerText = 'Cikgu AI sedang berfikir...';
+      chatBox.appendChild(thinkingDiv);
+      chatBox.scrollTop = chatBox.scrollHeight;
+
+      const systemPrompt = `Anda adalah "Cikgu AI Krono-Bijak", pembantu penyelidik Kajian Tindakan Sejarah Tahun 4 di SK Kuala Kepis, Negeri Sembilan. Berikan bimbingan strategi PdP interaktif, maklum balas psikologi, dan idea manipulatif (kinestetik) menggunakan kad imbasan magnetik berwarna untuk bantu 3 murid bermasalah memori kronologi (Murid A, B, C). Sentiasa respon secara mesra, profesional, menyokong usaha murni guru, dan ringkas dalam Bahasa Melayu.`;
+
+      try {
+        const responseText = await callGeminiAPI(message, systemPrompt);
+        const indicator = document.getElementById('thinking-indicator');
+        if (indicator) indicator.remove();
+
+        const aiDiv = document.createElement('div');
+        aiDiv.className = 'text-indigo-300 font-bold';
+        aiDiv.innerHTML = `Cikgu AI: <span class="font-normal text-slate-300">${escapeHtml(responseText)}</span>`;
+        chatBox.appendChild(aiDiv);
+        chatBox.scrollTop = chatBox.scrollHeight;
+      } catch (err) {
+        const indicator = document.getElementById('thinking-indicator');
+        if (indicator) indicator.remove();
+
+        const errorDiv = document.createElement('div');
+        errorDiv.className = 'text-red-400 font-bold';
+        errorDiv.innerText = `Sistem: Gagal memproses maklum balas AI (${err.message}).`;
+        chatBox.appendChild(errorDiv);
+        chatBox.scrollTop = chatBox.scrollHeight;
+      }
+    }
+
+    function handleChatKey(event) {
+      if (event.key === 'Enter') {
+        sendChatMessage();
+      }
+    }
+
+    // Feature 3: Dynamic Question Generator
+    async function generateAiQuestion() {
+      const topic = document.getElementById('quiz-topic-select').value;
+      const quizOutput = document.getElementById('quiz-output');
+      const quizLoading = document.getElementById('quiz-loading');
+
+      quizOutput.classList.add('hidden');
+      quizLoading.classList.remove('hidden');
+
+      const systemPrompt = `Anda adalah Guru Cemerlang Sejarah KPM yang mahir merangka soalan Penilaian Bilik Darjah (PBD) sekolah rendah. Tugas anda adalah mencipta soalan baru yang bermutu tinggi untuk subjek Sejarah Tahun 4 mengikut sukatan DSKP terkini.`;
+      
+      const query = `
+      Sila cipta 1 soalan Sejarah Tahun 4 bertemakan: ${topic}.
+      Format soalan mestilah mengandungi:
+      - Teks Soalan yang jelas dan berasaskan senario/KBAT mudah.
+      - Pembayang Kad Warna "Krono-Bijak" (cth: Hijau untuk Zaman Air Batu, Kuning untuk Melaka).
+      - Pilihan jawapan A, B, C, D yang logik.
+      - Jawapan Betul bertanda (Correct).
+      - Penjelasan Ringkas kenapa pilihan jawapan tersebut betul supaya guru boleh menerangkannya kembali kepada murid lemah.
+      `;
+
+      try {
+        const responseText = await callGeminiAPI(query, systemPrompt);
+        quizLoading.classList.add('hidden');
+        quizOutput.innerText = responseText;
+        quizOutput.classList.remove('hidden');
+      } catch (err) {
+        quizLoading.classList.add('hidden');
+        quizOutput.innerText = "Sistem ralat: " + err.message;
+        quizOutput.classList.remove('hidden');
+      }
+    }
+
+    // Helper to prevent HTML Injection
+    function escapeHtml(text) {
+      return text
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;")
+        .replace(/'/g, "&#039;");
+    }
+
+    function switchMode(mode) {
+      testType = mode;
+      const badge = document.getElementById('label-test-badge');
+      const btnPra = document.getElementById('btn-pra');
+      const btnPasca = document.getElementById('btn-pasca');
+      
+      if (mode === 'pra') {
+        badge.innerText = 'PRAUJIAN';
+        badge.className = "px-3 py-1 bg-red-600 text-white text-xs font-black tracking-wider rounded uppercase";
+        btnPra.className = "px-3 py-1.5 rounded-md text-sm font-bold bg-yellow-400 text-slate-900 shadow hover:bg-yellow-300 transition-all";
+        btnPasca.className = "px-3 py-1.5 rounded-md text-sm font-bold bg-slate-700 hover:bg-slate-600 text-white transition-all";
+      } else {
+        badge.innerText = 'PASCAUJIAN';
+        badge.className = "px-3 py-1 bg-emerald-600 text-white text-xs font-black tracking-wider rounded uppercase";
+        btnPasca.className = "px-3 py-1.5 rounded-md text-sm font-bold bg-yellow-400 text-slate-900 shadow hover:bg-yellow-300 transition-all";
+        btnPra.className = "px-3 py-1.5 rounded-md text-sm font-bold bg-slate-700 hover:bg-slate-600 text-white transition-all";
+      }
+    }
+
+    function selectOption(qNo, option) {
+      // Clear previous selections for this question
+      const options = ['A', 'B', 'C', 'D'];
+      options.forEach(opt => {
+        const btn = document.getElementById(`opt-${qNo}-${opt}`);
+        if (btn) {
+          btn.className = "opt-btn text-left p-3 border border-slate-200 rounded-lg hover:bg-slate-50 transition text-sm flex gap-2 text-slate-800";
+        }
+      });
+
+      // Highlight selected option
+      const selectedBtn = document.getElementById(`opt-${qNo}-${option}`);
+      if (selectedBtn) {
+        selectedBtn.className = "opt-btn text-left p-3 border-2 border-indigo-600 bg-indigo-50/50 rounded-lg transition text-sm flex gap-2 font-semibold text-indigo-900";
+      }
+
+      userSelections[qNo] = option;
+    }
+
+    function validateCron() {
+      // Inputs validated as integers
+    }
+
+    function checkAnswers() {
+      let score = 0;
+      
+      // Check Section A (1-6)
+      const qContainers = document.querySelectorAll('.question-container');
+      qContainers.forEach(container => {
+        const qNo = parseInt(container.getAttribute('data-q'));
+        const correctAns = container.getAttribute('data-correct');
+        const userAns = userSelections[qNo];
+
+        // Reset visual helper marks
+        const existingMark = container.querySelector('.feedback-mark');
+        if (existingMark) existingMark.remove();
+
+        const titleDiv = container.querySelector('p');
+        const markSpan = document.createElement('span');
+        markSpan.className = 'feedback-mark font-bold ml-2 text-sm';
+
+        if (userAns === correctAns) {
+          score++;
+          markSpan.innerText = '✔️ Betul!';
+          markSpan.classList.add('text-emerald-600');
+        } else {
+          markSpan.innerText = `❌ Salah (Jawapan: ${correctAns})`;
+          markSpan.classList.add('text-red-500');
+        }
+        titleDiv.appendChild(markSpan);
+      });
+
+      // Check Section B (7 & 8)
+      // Q7: Correct order is 1, 2, 3, 4 corresponding to fields a, b, c, d
+      const valA = document.getElementById('cron-a').value.trim();
+      const valB = document.getElementById('cron-b').value.trim();
+      const valC = document.getElementById('cron-c').value.trim();
+      const valD = document.getElementById('cron-d').value.trim();
+
+      let q7Correct = (valA === '1' && valB === '2' && valC === '3' && valD === '4');
+      if (q7Correct) {
+        score += 2;
+      }
+
+      // Q8: Correct order is 1, 2, 3, 4 corresponding to fields e, f, g, h
+      const valE = document.getElementById('cron-e').value.trim();
+      const valF = document.getElementById('cron-f').value.trim();
+      const valG = document.getElementById('cron-g').value.trim();
+      const valH = document.getElementById('cron-h').value.trim();
+
+      let q8Correct = (valE === '1' && valF === '2' && valG === '3' && valH === '4');
+      if (q8Correct) {
+        score += 2;
+      }
+
+      // Display results panel
+      const resultsPanel = document.getElementById('results-panel');
+      const scoreText = document.getElementById('score-text');
+      const badge = document.getElementById('pencapaian-badge');
+      const feedback = document.getElementById('feedback-text');
+
+      resultsPanel.classList.remove('hidden');
+      scoreText.innerText = `${score} / 10`;
+
+      if (score >= 8) {
+        badge.innerText = 'Cemerlang - Menguasai Sepenuhnya';
+        badge.className = 'mt-1 inline-block px-3 py-1 bg-emerald-500 text-white font-extrabold rounded text-xs uppercase';
+        feedback.innerText = 'Syabas! Murid berjaya memahami urutan peristiwa dan mengingat fakta sejarah mengikut kaedah Krono-Bijak.';
+      } else if (score >= 5) {
+        badge.innerText = 'Sederhana - Tahap Perkembangan Baik';
+        badge.className = 'mt-1 inline-block px-3 py-1 bg-yellow-500 text-slate-900 font-extrabold rounded text-xs uppercase';
+        feedback.innerText = 'Hampir menguasai. Murid memerlukan sedikit lagi latih tubi menggunakan Papan Garis Masa Magnetik "Krono-Bijak".';
+      } else {
+        badge.innerText = 'Belum Menguasai - Perlu Bimbingan';
+        badge.className = 'mt-1 inline-block px-3 py-1 bg-red-600 text-white font-extrabold rounded text-xs uppercase';
+        feedback.innerText = 'Murid sasaran menunjukkan kesukaran yang ketara. Teruskan intervensi Kad Krono-Bijak secara harian.';
+      }
+
+      // Smooth scroll to results
+      resultsPanel.scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function toggleAnswerKey() {
+      const skema = document.getElementById('skema-jawapan');
+      const btn = document.getElementById('btn-skema');
+      if (skema.classList.contains('hidden')) {
+        skema.classList.remove('hidden');
+        btn.innerText = 'Sembunyikan Skema';
+      } else {
+        skema.classList.add('hidden');
+        btn.innerText = 'Papar Skema Jawapan';
+      }
+    }
+
+    function resetTest() {
+      userSelections = {};
+      
+      // Reset buttons styles
+      const btns = document.querySelectorAll('.opt-btn');
+      btns.forEach(btn => {
+        btn.className = "opt-btn text-left p-3 border border-slate-200 rounded-lg hover:bg-slate-50 transition text-sm flex gap-2 text-slate-800";
+      });
+
+      // Clear chronological inputs
+      const cronInputs = ['cron-a', 'cron-b', 'cron-c', 'cron-d', 'cron-e', 'cron-f', 'cron-g', 'cron-h'];
+      cronInputs.forEach(id => {
+        document.getElementById(id).value = '';
+      });
+
+      // Remove marks
+      const marks = document.querySelectorAll('.feedback-mark');
+      marks.forEach(mark => mark.remove());
+
+      // Hide panels
+      document.getElementById('results-panel').classList.add('hidden');
+      document.getElementById('skema-jawapan').classList.add('hidden');
+      document.getElementById('btn-skema').innerText = 'Papar Skema Jawapan';
+    }
+  </script>
+</body>
+</html>
